@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>North Forbes Realty — Area Manager (AM) Application Portal</title>
+  <meta name="description" content="Official North Forbes Realty Area Manager application portal for Mapandan Marketplace (Baratilyo sa Torres 2027) &pangasinan expansion." />
+  <meta name="theme-color" content="#0d0f15" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-warm"></div>
+    <div class="ambient-orb orb-cool"></div>
+  </div>
+
+  <!-- TOP GLASS NAVBAR (Matches JUI + White Form Settings) -->
+  <header class="top-bar glass-surface">
+    <div class="brand-wrap">
+      <div class="brand-badge">NF</div>
+      <div>
+        <div class="brand-title-row">
+          <strong>North Forbes Realty</strong>
+          <span class="chip ok">RA 10173 Protected</span>
+        </div>
+        <div class="brand-sub">Area Manager Application • Mapandan Launch &amp; Pangasinan Desk</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button id="themeToggleBtn" class="pill-btn subtle" type="button" title="Toggle Dark / Light Mode">☀ Light</button>
+      <button id="privacyModalBtn" class="pill-btn subtle" type="button" title="Privacy Policy">🛡 Privacy</button>
+      <button id="settingsModalBtn" class="pill-btn subtle" type="button" title="Portal Settings">⚙ Settings</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO / STEP INDICATOR -->
+    <section class="glass-card hero-card">
+      <div class="hero-top">
+        <div>
+          <span class="chip accent" id="channelBadge">Official Recruitment Portal</span>
+          <h1>Apply as Area Manager (AM)</h1>
+          <p class="muted">Join North Forbes Realty's flagship **Baratilyo sa Torres (600 Stalls • Mapandan)** &amp; Pangasinan sales leadership team. Takes 2 minutes — upload your resume if available, or just answer the basics below.</p>
+        </div>
+        <div class="step-pills" aria-label="Application Progress">
+          <span class="step-pill active" id="pillStep1">1. Basics &amp; Resume</span>
+          <span class="step-pill" id="pillStep2">2. Leadership Fit</span>
+          <span class="step-pill" id="pillStep3">3. Submitted</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN FORM -->
+    <form id="amApplicationForm" novalidate>
+      <!-- OPTIONAL RESUME DROP -->
+      <section class="glass-card">
+        <div class="card-head">
+          <div>
+            <h2>Resume Upload <span class="opt-tag">(Optional)</span></h2>
+            <p class="muted">Have a resume/CV? Drop it here so we save it straight to our review folder. No resume ready? No problem — skip straight to Step 1.</p>
+          </div>
+          <span class="chip">PDF • DOCX • Photo</span>
+        </div>
+
+        <label class="dropzone" id="resumeDropzone" for="resumeFileInput">
+          <input id="resumeFileInput" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden />
+          <div id="resumeEmptyState">
+            <div class="drop-ico">📄</div>
+            <strong>Tap to upload or drag &amp; drop Resume / CV</strong>
+            <span class="muted">Up to 7 MB • Optional if answering questions below</span>
+          </div>
+          <div id="resumeAttachedState" class="hidden">
+            <div class="attached-row">
+              <div>
+                <strong id="resumeFileName">resume.pdf</strong>
+                <div class="muted" id="resumeFileMeta">Ready to upload</div>
+              </div>
+              <button id="clearResumeBtn" class="pill-btn subtle" type="button">Remove</button>
+            </div>
+          </div>
+        </label>
+      </section>
+
+      <!-- STEP 1: BASICS -->
+      <section class="glass-card">
+        <div class="card-head">
+          <div>
+            <h2>1. Basic Information</h2>
+            <p class="muted">So our desk can contact you and schedule your AM orientation</p>
+          </div>
+          <span class="chip accent">Required</span>
+        </div>
+
+        <div class="grid-2">
+          <label class="field span-2">
+            <span>Full Name *</span>
+            <input id="fullName" class="glass-input" type="text" required placeholder="e.g. JUAN DELA CRUZ" autocomplete="name" />
+          </label>
+
+          <label class="field">
+            <span>Age *</span>
+            <input id="age" class="glass-input" type="number" min="18" max="75" required placeholder="e.g. 28" />
+          </label>
+
+          <div class="field">
+            <span>Sex *</span>
+            <div class="seg-group" id="sexGroup" role="radiogroup" aria-label="Sex">
+              <button class="seg-btn active" data-sex="Male" type="button">Male</button>
+              <button class="seg-btn" data-sex="Female" type="button">Female</button>
+              <button class="seg-btn" data-sex="Prefer not to say" type="button">Prefer not</button>
+            </div>
+            <input id="sexInput" type="hidden" value="Male" />
+          </div>
+
+          <label class="field">
+            <span>Mobile Number *</span>
+            <input id="phone" class="glass-input" type="tel" required placeholder="09XX XXX XXXX" autocomplete="tel" />
+          </label>
+
+          <label class="field">
+            <span>Facebook Name or Profile Link *</span>
+            <input id="facebook" class="glass-input" type="text" required placeholder="e.g. Juan Dela Cruz or fb.com/..." />
+          </label>
+
+          <div class="field span-2">
+            <span>City / Municipality *</span>
+            <div class="chip-select" id="cityQuickPills">
+              <button class="pick-chip active" data-city="Mapandan" type="button">Mapandan</button>
+              <button class="pick-chip" data-city="Manaoag" type="button">Manaoag</button>
+              <button class="pick-chip" data-city="San Jacinto" type="button">San Jacinto</button>
+              <button class="pick-chip" data-city="Sta. Barbara" type="button">Sta. Barbara</button>
+              <button class="pick-chip" data-city="Urdaneta City" type="button">Urdaneta City</button>
+              <button class="pick-chip" data-city="Dagupan City" type="button">Dagupan City</button>
+              <button class="pick-chip" data-city="Other" type="button">Other</button>
+            </div>
+            <input id="cityInput" class="glass-input" type="text" required value="Mapandan" placeholder="Type your city or municipality..." />
+          </div>
+
+          <label class="field">
+            <span>Barangay <span class="opt-tag">(Optional)</span></span>
+            <input id="barangay" class="glass-input" type="text" placeholder="e.g. Brgy. Torres" />
+          </label>
+
+          <label class="field">
+            <span>Email Address <span class="opt-tag">(Optional)</span></span>
+            <input id="email" class="glass-input" type="email" placeholder="you@email.com" autocomplete="email" />
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 2: LEADERSHIP & EXPERIENCE -->
+      <section class="glass-card">
+        <div class="card-head">
+          <div>
+            <h2>2. Leadership Readiness &amp; Experience</h2>
+            <p class="muted">Help us match you to the right team &amp; Saturday orientation batch</p>
+          </div>
+          <span class="chip">20 Seconds</span>
+        </div>
+
+        <div class="stack-md">
+          <div class="field">
+            <span>Are you willing to lead and build your own Seller team? *</span>
+            <div class="seg-group" id="leadGroup">
+              <button class="seg-btn active" data-lead="Yes - Ready to Lead" type="button">Yes — Ready to Lead</button>
+              <button class="seg-btn" data-lead="Willing to Learn & Start" type="button">Willing to Learn &amp; Start</button>
+            </div>
+            <input id="leadInput" type="hidden" value="Yes - Ready to Lead" />
+          </div>
+
+          <div class="field">
+            <span>Sales / Leadership Background *(Select all that apply)*</span>
+            <div class="chip-select multi" id="expChips">
+              <button class="pick-chip" data-exp="Real Estate / Memorial" type="button">Real Estate / Memorial</button>
+              <button class="pick-chip" data-exp="Direct Selling (PC / Tupperware / Natasha)" type="button">Direct Selling (PC / Tupperware / Natasha)</button>
+              <button class="pick-chip" data-exp="Online / FB Marketplace Seller" type="button">Online / FB Marketplace Seller</button>
+              <button class="pick-chip" data-exp="Insurance / Auto / Financing" type="button">Insurance / Auto / Financing</button>
+              <button class="pick-chip" data-exp="Community / Brgy Leader" type="button">Community / Brgy Leader</button>
+              <button class="pick-chip" data-exp="New — Ready to Learn" type="button">New — Ready to Learn</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Years of Sales / Team Experience</span>
+              <select id="yearsExp" class="glass-select">
+                <option value="Starting Out">Starting Out (0–6 mos)</option>
+                <option value="6–12 Months">6–12 Months</option>
+                <option value="1–3 Years" selected>1–3 Years</option>
+                <option value="3+ Years">3+ Years (Experienced Leader)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Preferred PKS Orientation Batch</span>
+              <select id="pksSchedule" class="glass-select">
+                <option value="Sat Dec 19 (1st AM PKS)">Sat Dec 19 — 1st AM PKS</option>
+                <option value="Sat Dec 26 (2nd AM PKS)">Sat Dec 26 — 2nd AM PKS</option>
+                <option value="Sat Jan 2 (3rd AM PKS)">Sat Jan 2 — 3rd AM PKS</option>
+                <option value="Online Briefing First">Online Briefing First</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Quick Intro / Target Monthly Goal <span class="opt-tag">(Optional)</span></span>
+            <textarea id="notes" class="glass-input" rows="2" placeholder="e.g. Active online seller in Mapandan/Manaoag with 5 contacts ready to join..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Referred By / Source Tag</span>
+            <input id="sourceTag" class="glass-input" type="text" placeholder="e.g. JC CANIZARES / TARP / CALENDAR" />
+          </label>
+        </div>
+      </section>
+
+      <!-- SUBMIT BAR -->
+      <section class="glass-card submit-card">
+        <label class="privacy-check">
+          <input id="privacyConsent" type="checkbox" checked />
+          <span>I confirm the details above are accurate and consent to **North Forbes Realty** securely storing my application and resume for Area Manager onboarding under **R.A. 10173 (Data Privacy Act)**.</span>
+        </label>
+
+        <div id="formErrorBanner" class="error-banner hidden"></div>
+
+        <div class="submit-actions">
+          <button id="submitAppBtn" class="pill-btn primary lg" type="submit">Submit AM Application →</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- SUCCESS VIEW -->
+    <section id="successCard" class="glass-card hidden">
+      <div class="success-head">
+        <span class="chip ok">✓ Application Saved to Drive &amp; Sheet</span>
+        <span class="chip accent" id="refIdBadge">AM-20261209</span>
+      </div>
+      <h2>Salamat! Your AM Application Is Received.</h2>
+      <p class="muted">Our North Forbes Launch Desk will review your profile and reach out via Messenger/SMS with your orientation briefing details.</p>
+
+      <pre id="summaryPreview" class="summary-box"></pre>
+
+      <div class="head-actions">
+        <button id="copySummaryBtn" class="pill-btn subtle" type="button">📋 Copy My Summary</button>
+        <a class="pill-btn primary" href="https://m.me/CanizaresJC" target="_blank" rel="noopener">💬 Message Launch Desk</a>
+        <button id="newAppBtn" class="pill-btn subtle" type="button">+ Submit Another Applicant</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRIVACY MODAL -->
+  <div id="privacyModal" class="modal-backdrop hidden">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h3>R.A. 10173 Data Privacy Lock</h3>
+        <button class="icon-btn" id="closePrivacyBtn" type="button">✕</button>
+      </div>
+      <p class="muted">All submitted resumes and contact records are sent directly to North Forbes Realty's isolated Drive repository and AM Onboarding Google Sheet—never posted into open group chats.</p>
+    </div>
+  </div>
+
+  <!-- WHITE-FORM STYLE SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h3>Portal Settings</h3>
+        <button class="icon-btn" id="closeSettingsBtn" type="button">✕</button>
+      </div>
+      <div class="stack-md">
+        <label class="field">
+          <span>Google Apps Script Webhook URL</span>
+          <input id="webhookUrlInput" class="glass-input" type="url" />
+        </label>
+        <div class="field">
+          <span>Active Channel Attribution (`?ref=`)</span>
+          <input id="defaultRefInput" class="glass-input" type="text" placeholder="JC CANIZARES" />
+        </div>
+        <div class="head-actions" style="justify-content:flex-end;">
+          <button id="resetSettingsBtn" class="pill-btn subtle" type="button">Reset Default</button>
+          <button id="saveSettingsBtn" class="pill-btn primary" type="button">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
