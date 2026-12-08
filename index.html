@@ -212,8 +212,8 @@
           </label>
 
           <label class="field">
-            <span>Referred By / Source Tag</span>
-            <input id="sourceTag" class="glass-input" type="text" placeholder="e.g. JC CANIZARES / TARP / CALENDAR" />
+            <span>Referred By / Attribution</span>
+            <input id="sourceTag" class="glass-input" type="text" readonly title="Locked attribution source" />
           </label>
         </div>
       </section>
@@ -263,25 +263,35 @@
     </div>
   </div>
 
-  <!-- WHITE-FORM STYLE SETTINGS MODAL -->
+  <!-- SAFE PUBLIC SETTINGS MODAL (Display Preferences Only — Webhook & Credit Locked) -->
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="glass-modal">
       <div class="modal-header">
-        <h3>Portal Settings</h3>
+        <h3>Display Settings</h3>
         <button class="icon-btn" id="closeSettingsBtn" type="button">✕</button>
       </div>
       <div class="stack-md">
-        <label class="field">
-          <span>Google Apps Script Webhook URL</span>
-          <input id="webhookUrlInput" class="glass-input" type="url" />
-        </label>
         <div class="field">
-          <span>Active Channel Attribution (`?ref=`)</span>
-          <input id="defaultRefInput" class="glass-input" type="text" placeholder="JC CANIZARES" />
+          <span>Appearance Theme</span>
+          <div class="seg-group" id="themeSettingGroup">
+            <button class="seg-btn active" data-set-theme="dark" type="button">Obsidian Dark</button>
+            <button class="seg-btn" data-set-theme="light" type="button">Clean Light</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Text Size</span>
+          <div class="seg-group" id="fontSettingGroup">
+            <button class="seg-btn" data-set-font="14px" type="button">Compact</button>
+            <button class="seg-btn active" data-set-font="15.5px" type="button">Standard</button>
+            <button class="seg-btn" data-set-font="17px" type="button">Large</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Sync &amp; Attribution Status</span>
+          <p class="muted" id="lockedAttributionNote">Secured directly to North Forbes Drive &amp; Sheet. Endpoint and referral attribution are locked against accidental edits.</p>
         </div>
         <div class="head-actions" style="justify-content:flex-end;">
-          <button id="resetSettingsBtn" class="pill-btn subtle" type="button">Reset Default</button>
-          <button id="saveSettingsBtn" class="pill-btn primary" type="button">Save Settings</button>
+          <button id="doneSettingsBtn" class="pill-btn primary" type="button">Done</button>
         </div>
       </div>
     </div>

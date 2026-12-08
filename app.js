@@ -29,8 +29,22 @@
     const isLight = mode === "light";
     document.documentElement.classList.toggle("light", isLight);
     $("themeToggleBtn").textContent = isLight ? "🌙 Dark" : "☀ Light";
+    document.querySelectorAll("[data-set-theme]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.setTheme === (isLight ? "light" : "dark"));
+    });
     const s = loadSettings();
     s.theme = mode;
+    saveSettings(s);
+  }
+
+  function applyFontSize(sz) {
+    const size = sz || "15.5px";
+    document.documentElement.style.fontSize = size;
+    document.querySelectorAll("[data-set-font]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.setFont === size);
+    });
+    const s = loadSettings();
+    s.fontSize = size;
     saveSettings(s);
   }
 
@@ -49,14 +63,13 @@
   function initAttribution() {
     const settings = loadSettings();
     const fromUrl = resolveRefFromUrl();
-    const sourceVal = fromUrl || settings.defaultRef || "JC CANIZARES";
+    const sourceVal = fromUrl || "JC CANIZARES";
     $("sourceTag").value = sourceVal;
     if (fromUrl) {
       $("channelBadge").textContent = `Source: ${fromUrl}`;
     }
-    $("webhookUrlInput").value = settings.webhookUrl || DEFAULT_WEBHOOK;
-    $("defaultRefInput").value = settings.defaultRef || "JC CANIZARES";
     applyTheme(settings.theme || "dark");
+    applyFontSize(settings.fontSize || "15.5px");
   }
 
   function handleFile(file) {
@@ -92,20 +105,14 @@
 
     $("settingsModalBtn").addEventListener("click", () => $("settingsModal").classList.remove("hidden"));
     $("closeSettingsBtn").addEventListener("click", () => $("settingsModal").classList.add("hidden"));
-    $("saveSettingsBtn").addEventListener("click", () => {
-      const s = loadSettings();
-      s.webhookUrl = ($("webhookUrlInput").value || DEFAULT_WEBHOOK).trim();
-      s.defaultRef = ($("defaultRefInput").value || "JC CANIZARES").trim().toUpperCase();
-      saveSettings(s);
-      if (!$("sourceTag").value.trim()) $("sourceTag").value = s.defaultRef;
-      $("settingsModal").classList.add("hidden");
-      showToast("Portal settings saved");
+    $("doneSettingsBtn").addEventListener("click", () => $("settingsModal").classList.add("hidden"));
+    $("themeSettingGroup").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-set-theme]");
+      if (b) applyTheme(b.dataset.setTheme);
     });
-    $("resetSettingsBtn").addEventListener("click", () => {
-      $("webhookUrlInput").value = DEFAULT_WEBHOOK;
-      $("defaultRefInput").value = "JC CANIZARES";
-      saveSettings({ theme: document.documentElement.classList.contains("light") ? "light" : "dark" });
-      showToast("Settings reset to default");
+    $("fontSettingGroup").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-set-font]");
+      if (b) applyFontSize(b.dataset.setFont);
     });
 
     // Dropzone handlers
@@ -247,8 +254,7 @@
     btn.textContent = "Uploading to Drive & Sheet...";
 
     try {
-      const webhookUrl = ($("webhookUrlInput").value || DEFAULT_WEBHOOK).trim();
-      await fetch(webhookUrl, {
+      await fetch(DEFAULT_WEBHOOK, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
